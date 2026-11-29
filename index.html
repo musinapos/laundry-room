@@ -23,6 +23,7 @@
 .lockBtn{width:auto;margin:0;padding:12px 12px;font-size:16px;font-family:Georgia,serif;letter-spacing:2px;text-shadow:2px 2px 0 var(--dark);background:linear-gradient(180deg,#1FA68F,#0F6B5C);color:#fff;border:4px solid #fff;border-radius:12px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 0 #083f36,inset 0 2px 0 rgba(255,255,255,.6)}
 .dayBtn{width:auto;margin:0;padding:12px 12px;font-size:16px;font-family:Georgia,serif;letter-spacing:2px;text-shadow:2px 2px 0 #000;background:linear-gradient(180deg,#444,#111);color:#fff;border:4px solid #fff;border-radius:12px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 0 #000,inset 0 2px 0 rgba(255,255,255,.5)}
 .drawerBtn{width:auto;margin:0;padding:12px 12px;font-size:16px;font-family:Georgia,serif;letter-spacing:2px;text-shadow:2px 2px 0 var(--dark);background:linear-gradient(180deg,#2bc4a9,#0F6B5C);color:#fff;border:4px solid #ffd700;border-radius:12px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 0 #083f36,inset 0 2px 0 rgba(255,255,255,.6)}
+.clientBtn{width:auto;margin:0;padding:12px 12px;font-size:16px;font-family:Georgia,serif;letter-spacing:2px;text-shadow:2px 2px 0 #000;background:linear-gradient(180deg,#25D366,#128C7E);color:#fff;border:4px solid #fff;border-radius:12px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 0 #075E54,inset 0 2px 0 rgba(255,255,255,.6)}
 .logoLogin{width:190px;height:190px;border-radius:50%;object-fit:cover;border:6px solid var(--silver);background:#fff}
 .logoTop{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid var(--silver);background:#fff;flex-shrink:0}
 .logoReceipt{width:90px;height:90px;border-radius:50%;object-fit:cover;border:4px solid var(--silver)}
@@ -40,6 +41,7 @@
 button{border:3px solid var(--dark);padding:13px;font-weight:900;width:100%;margin-top:7px;font-size:16px;cursor:pointer;border-radius:10px}
 .charge{background:var(--green);color:#fff;font-size:20px;padding:17px;border-color:var(--silver)}
 .holdBtn{background:#dff0ec;color:var(--dark)}
+.waBtn{background:#25D366;color:#fff;font-size:18px;border-color:#128C7E}
 #receipt{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:98}
 .paper{background:#fff;width:380px;max-height:92vh;overflow:auto;padding:18px;text-align:center;font-family:monospace;border:4px solid var(--silver);border-radius:10px}
 .paper h2{font-family:Georgia,serif;letter-spacing:3px;text-shadow:1px 1px 0 #c9d6d2}
@@ -48,9 +50,10 @@ button{border:3px solid var(--dark);padding:13px;font-weight:900;width:100%;marg
 .saleRow button{width:auto;padding:6px 10px;margin:0;font-size:15px}
 h2{color:var(--dark);margin:4px 0;font-weight:900;letter-spacing:1px;font-family:Georgia,serif}
 #mgmt{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:98}
-#mgmt input{width:100%;padding:12px;font-size:16px;border:3px solid var(--dark);margin-top:7px;border-radius:8px;font-weight:700}
+#mgmt input,#clientBox input{width:100%;padding:12px;font-size:16px;border:3px solid var(--dark);margin-top:7px;border-radius:8px;font-weight:700}
 #dayend{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:98}
 #drawerBox{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:98}
+#clientBox{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:98}
 #payBox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:97}
 .payPaper{background:#fff;width:460px;max-height:94vh;overflow:auto;padding:18px;text-align:center;border:5px solid var(--dark);border-radius:14px}
 .payPaper h2{font-family:Georgia,serif;letter-spacing:3px;font-size:28px}
@@ -65,25 +68,28 @@ h2{color:var(--dark);margin:4px 0;font-weight:900;letter-spacing:1px;font-family
 .designer{font-weight:900;font-size:12px;text-align:center;color:#0F6B5C;margin-top:10px}
 .cashupBox{background:#e6f5f1;border:4px solid var(--green);border-radius:10px;padding:12px;margin-top:10px}
 .passBox{background:#fff3cd;border:4px solid #FFD700;border-radius:10px;padding:12px;margin-top:10px}
+.clientRow{border:3px solid #0F6B5C;border-radius:10px;padding:10px;margin-top:8px;text-align:left;background:#f4f8f7}
+.clientRow button{width:auto;padding:8px 10px;margin:4px 4px 0 0;font-size:14px}
 html,body{height:100%;overflow:hidden;margin:0}
 .top{position:sticky;top:0;z-index:50}
 .wrap{height:calc(100vh - 130px);overflow:hidden}
 .left{overflow-y:auto;padding-bottom:20px}
 .right{overflow-y:auto;padding-bottom:20px}
-@media(max-width:800px){html,body{overflow:auto}.wrap{flex-direction:column;height:auto;overflow:visible}.left,.right{overflow:visible}.grid{grid-template-columns:1fr 1fr}.card{position:static}.brandName{font-size:24px}.clock{font-size:13px}.logoTop{width:88px;height:88px}.lockBtn,.dayBtn,.drawerBtn{font-size:12px;padding:10px 8px}.cardImg{height:110px}.cardImg2{height:80px}.bigBtn{font-size:22px}.tile{font-size:17px}}
-@media print{body{background:#fff !important}.top,.wrap,#login,#mgmt,#drawerBox,#payBox{display:none !important}#receipt,#dayend{display:none !important;position:static !important;background:#fff !important;align-items:flex-start;justify-content:flex-start}body.print-receipt #receipt{display:flex !important}body.print-day #dayend{display:flex !important}.paper{width:100% !important;max-height:none !important;overflow:visible !important;border:none !important;box-shadow:none !important}.paper button{display:none !important}}
+@media(max-width:800px){html,body{overflow:auto}.wrap{flex-direction:column;height:auto;overflow:visible}.left,.right{overflow:visible}.grid{grid-template-columns:1fr 1fr}.card{position:static}.brandName{font-size:24px}.clock{font-size:13px}.logoTop{width:88px;height:88px}.lockBtn,.dayBtn,.drawerBtn,.clientBtn{font-size:12px;padding:10px 8px}.cardImg{height:110px}.cardImg2{height:80px}.bigBtn{font-size:22px}.tile{font-size:17px}}
+@media print{body{background:#fff !important}.top,.wrap,#login,#mgmt,#drawerBox,#payBox,#clientBox{display:none !important}#receipt,#dayend{display:none !important;position:static !important;background:#fff !important;align-items:flex-start;justify-content:flex-start}body.print-receipt #receipt{display:flex !important}body.print-day #dayend{display:flex !important}.paper{width:100% !important;max-height:none !important;overflow:visible !important;border:none !important;box-shadow:none !important}.paper button{display:none !important}}
 </style></head>
 <body>
 <div id="login"><div class="box"><img src="logo.png" class="logoLogin" alt="The Laundry Room"><p class="brandName">THE LAUNDRY ROOM</p><p class="brandSub">CLEAN • FRESH • CARE</p><p id="loginClock" style="font-weight:900"></p>
 <div class="barbox" id="barbox">_ _ _ _</div><div class="bar"><div class="fill" id="fill"></div></div><div id="count">Staff only - Type PIN</div>
 <div class="pad"><button onclick="press(1)">1</button><button onclick="press(2)">2</button><button onclick="press(3)">3</button><button onclick="press(4)">4</button><button onclick="press(5)">5</button><button onclick="press(6)">6</button><button onclick="press(7)">7</button><button onclick="press(8)">8</button><button onclick="press(9)">9</button><button onclick="pin='';draw()">C</button><button onclick="press(0)">0</button><button onclick="pin=pin.slice(0,-1);draw()">⌫</button></div></div></div>
-<div class="top"><div class="topLeft"><img src="logo.png" class="logoTop" alt="Logo"><div><p class="brandName">THE LAUNDRY ROOM</p><p class="brandSub" style="margin:0">CLEAN • FRESH • CARE</p></div></div><div class="topRight"><div class="flag"><img src="flag.png" alt="South Africa"><small>SA</small></div><button class="lockBtn" onclick="openMgmt()">🔒 MANAGEMENT</button><button class="drawerBtn" onclick="openDrawer()">CASH DRAWER - RAND (R)</button><button class="dayBtn" onclick="openDayEnd()">🧾 DAY END</button><button class="lockBtn" onclick="installApp()">⬇ INSTALL</button><div class="clock" id="topClock"></div></div></div>
+<div class="top"><div class="topLeft"><img src="logo.png" class="logoTop" alt="Logo"><div><p class="brandName">THE LAUNDRY ROOM</p><p class="brandSub" style="margin:0">CLEAN • FRESH • CARE</p></div></div><div class="topRight"><div class="flag"><img src="flag.png" alt="South Africa"><small>SA</small></div><button class="clientBtn" onclick="openClients()">👤 CLIENTS</button><button class="lockBtn" onclick="openMgmt()">🔒 MANAGEMENT</button><button class="drawerBtn" onclick="openDrawer()">CASH DRAWER - RAND (R)</button><button class="dayBtn" onclick="openDayEnd()">🧾 DAY END</button><button class="lockBtn" onclick="installApp()">⬇ INSTALL</button><div class="clock" id="topClock"></div></div></div>
 <div class="wrap"><div class="left" id="left"></div><div class="right" id="right"></div></div>
 <div id="receipt"><div class="paper" id="paper"></div></div>
 <div id="payBox"><div class="payPaper" id="payPaper"></div></div>
 <div id="mgmt"><div class="paper" id="mgmtPaper" style="text-align:left;font-family:Arial"></div></div>
 <div id="dayend"><div class="paper" id="dayPaper" style="text-align:left;font-family:Arial"></div></div>
 <div id="drawerBox"><div class="paper" id="drawerPaper" style="text-align:left;font-family:Arial"></div></div>
+<div id="clientBox"><div class="paper" id="clientPaper" style="text-align:left;font-family:Arial"></div></div>
 <script>
 let deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
@@ -112,6 +118,70 @@ function saveDay(){localStorage.setItem("lr_day_sales",JSON.stringify(daySales))
 let dayEndHistory=JSON.parse(localStorage.getItem("lr_dayend_history")||"[]");
 function saveDayEndHistory(){localStorage.setItem("lr_dayend_history",JSON.stringify(dayEndHistory))}
 function archiveDayEnd(){if(!daySales.length&&drawer.in==0&&drawer.out==0)return;let st=salesTotals();dayEndHistory.unshift({date:new Date().toLocaleDateString("en-ZA"),time:new Date().toLocaleString("en-ZA"),count:st.count,cash:st.cash,card:st.card,total:st.total,expected:st.expected,drawerIn:drawer.in,drawerOut:drawer.out,sales:JSON.parse(JSON.stringify(daySales))});dayEndHistory=dayEndHistory.slice(0,60);saveDayEndHistory()}
+// --- CLIENTS - WHATSAPP - EDITABLE FOREVER ---
+let defaultClients=[
+{id:"C1",name:"Kiddy",phone:"0630068423",visits:0,total:0,last:""},
+{id:"C2",name:"Corin",phone:"0825660563",visits:0,total:0,last:""},
+{id:"C3",name:"TMC",phone:"0635200029",visits:0,total:0,last:""},
+{id:"C4",name:"Mamello",phone:"0640166558",visits:0,total:0,last:""},
+{id:"C5",name:"Moussa",phone:"0833327680",visits:0,total:0,last:""},
+{id:"C6",name:"Sonique",phone:"0606806972",visits:0,total:0,last:""},
+{id:"C6b",name:"Sonique 2",phone:"0827501095",visits:0,total:0,last:""},
+{id:"C7",name:"Ghumani",phone:"0677110303",visits:0,total:0,last:""},
+{id:"C8",name:"Mudau",phone:"0632814415",visits:0,total:0,last:""},
+{id:"C9",name:"Winter",phone:"0736452805",visits:0,total:0,last:""},
+{id:"C10",name:"Demeke",phone:"0727434285",visits:0,total:0,last:""},
+{id:"C11",name:"Thapelo",phone:"0768736342",visits:0,total:0,last:""},
+{id:"C12",name:"Robert",phone:"0619046722",visits:0,total:0,last:""},
+{id:"C13",name:"Sam",phone:"0604635306",visits:0,total:0,last:""},
+{id:"C14",name:"Khomo",phone:"0710867590",visits:0,total:0,last:""},
+{id:"C15",name:"Nakedi",phone:"0797846936",visits:0,total:0,last:""},
+{id:"C16",name:"Erica",phone:"0606889014",visits:0,total:0,last:""},
+{id:"C17",name:"Tino",phone:"0786371106",visits:0,total:0,last:""},
+{id:"C18",name:"Jolene",phone:"0688101085",visits:0,total:0,last:""},
+{id:"C19",name:"Comfy",phone:"0765852573",visits:0,total:0,last:""},
+{id:"C20",name:"Mussa",phone:"0674154097",visits:0,total:0,last:""},
+{id:"C21",name:"Lefu",phone:"0721731446",visits:0,total:0,last:""},
+{id:"C22",name:"Cizaan",phone:"0671823527",visits:0,total:0,last:""},
+{id:"C23",name:"Bonga",phone:"0827449909",visits:0,total:0,last:""},
+{id:"C24",name:"Kgomotso",phone:"0710867590",visits:0,total:0,last:""},
+{id:"C25",name:"Joseph",phone:"0762255756",visits:0,total:0,last:""},
+{id:"C26",name:"Simon",phone:"0686032762",visits:0,total:0,last:""},
+{id:"C27",name:"Michael",phone:"0833742288",visits:0,total:0,last:""},
+{id:"C28",name:"Lucky",phone:"0726435589",visits:0,total:0,last:""},
+{id:"C29",name:"Gomotsang",phone:"0823532033",visits:0,total:0,last:""},
+{id:"C30",name:"Tshifiwa",phone:"0727432606",visits:0,total:0,last:""},
+{id:"C31",name:"Tiny",phone:"0713738792",visits:0,total:0,last:""},
+{id:"C32",name:"Stongile",phone:"0825483965",visits:0,total:0,last:""},
+{id:"C33",name:"Brighton",phone:"0834847405",visits:0,total:0,last:""},
+{id:"C34",name:"Mankwe",phone:"0713517267",visits:0,total:0,last:""},
+{id:"C35",name:"Willy",phone:"0828455384",visits:0,total:0,last:""},
+{id:"C36",name:"Mr. Thoka",phone:"0676457187",visits:0,total:0,last:""},
+{id:"C37",name:"Tinage",phone:"0609653419",visits:0,total:0,last:""},
+{id:"C38",name:"Robert 2",phone:"0764930665",visits:0,total:0,last:""},
+{id:"C39",name:"Maemu",phone:"0607301928",visits:0,total:0,last:""},
+{id:"C40",name:"Mashudu",phone:"0712725690",visits:0,total:0,last:""},
+{id:"C41",name:"Conny",phone:"0614244408",visits:0,total:0,last:""}
+];
+let _storedClients=localStorage.getItem("lr_clients");
+let clients=_storedClients?JSON.parse(_storedClients):defaultClients;
+if(!clients||!clients.length){clients=defaultClients;localStorage.setItem("lr_clients",JSON.stringify(clients))}
+function saveClients(){localStorage.setItem("lr_clients",JSON.stringify(clients))}
+let selectedClientId=localStorage.getItem("lr_selected_client")||"";
+function getSelectedClient(){return clients.find(c=>c.id==selectedClientId)||null}
+function cleanPhone(p){p=(p||"").replace(/[^0-9]/g,"");if(p.startsWith("0"))p="27"+p.slice(1);return p}
+function openClients(){let q=(document.getElementById("clientSearch")?document.getElementById("clientSearch").value:"")||"";let filtered=clients.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())||c.phone.includes(q));let sorted=[...filtered].sort((a,b)=>b.total-a.total);
+let list=sorted.map(c=>`<div class='clientRow'><b>${c.name}</b><br>📱 ${c.phone}<br>Visits: <b>${c.visits||0}</b> | Spent: <b>R${(c.total||0).toFixed(2)}</b><br><small>Last: ${c.last||"Never"}</small><br><button onclick='selectClient("${c.id}")' style='background:#25D366;color:#fff'>✔ USE FOR THIS ORDER</button><button onclick='editClient("${c.id}")' style='background:#FFD700;color:#000'>✏️ EDIT</button><button onclick='sendClientWhatsApp("${c.id}")' style='background:#128C7E;color:#fff'>📲 WHATSAPP</button><button onclick='deleteClient("${c.id}")' style='background:red;color:#fff'>✕ DELETE</button></div>`).join("")||"<p>No clients yet. Add first client below.</p>";
+document.getElementById("clientPaper").innerHTML="<h2>👤 CLIENTS - "+clients.length+" - EDITABLE FOREVER</h2><p style='font-weight:800'>If a number is wrong, tap EDIT, fix it, SAVE. It stays fixed forever.</p><input id='clientSearch' placeholder='🔍 Search name or number...' value='"+q.replace(/'/g,"")+"' oninput='openClients()'><hr><h2>+ ADD NEW CLIENT</h2><label>Name<input id='newClientName' placeholder='e.g. Thandi Mokoena'></label><label>WhatsApp Number<input id='newClientPhone' placeholder='e.g. 082 123 4567'></label><button class='charge' onclick='addClient()'>+ SAVE CLIENT</button><hr><h2>ALL CLIENTS - BEST FIRST</h2>"+list+"<button onclick='document.getElementById(\"clientBox\").style.display=\"none\"'>Close</button>";
+document.getElementById("clientBox").style.display="flex";let s=document.getElementById("clientSearch");if(s)s.focus()}
+function addClient(){let name=document.getElementById("newClientName").value.trim();let phone=document.getElementById("newClientPhone").value.trim();if(!name)return alert("Type client name first");if(!phone)return alert("Type WhatsApp number first");phone=phone.replace(/[^0-9]/g,"");if(phone.length<10)return alert("Number looks wrong. Use 082 123 4567 format");let c={id:"C"+Date.now(),name:name,phone:phone,visits:0,total:0,last:""};clients.push(c);saveClients();alert("Client saved: "+name);openClients()}
+function editClient(id){let c=clients.find(x=>x.id==id);if(!c)return;let newName=prompt("EDIT NAME - fix if wrong:",c.name);if(newName===null)return;let newPhone=prompt("EDIT NUMBER - fix if wrong:",c.phone);if(newPhone===null)return;newPhone=newPhone.replace(/[^0-9]/g,"");if(!newName.trim()||!newPhone)return alert("Name and number cannot be empty");c.name=newName.trim();c.phone=newPhone;saveClients();alert("Client UPDATED: "+c.name+" - "+c.phone);openClients()}
+function selectClient(id){selectedClientId=id;localStorage.setItem("lr_selected_client",id);let c=getSelectedClient();document.getElementById("clientBox").style.display="none";render();alert("Client selected for this order: "+(c?c.name:""))}
+function clearClient(){selectedClientId="";localStorage.removeItem("lr_selected_client");render()}
+function deleteClient(id){if(!confirm("Delete this client? Their history will be lost."))return;clients=clients.filter(c=>c.id!=id);if(selectedClientId==id)clearClient();saveClients();openClients()}
+function sendClientWhatsApp(id){let c=clients.find(x=>x.id==id);if(!c)return;let msg="Hello "+c.name+", this is The Laundry Room - Clean, Fresh, Care. Thank you for being our valued client!";window.open("https://wa.me/"+cleanPhone(c.phone)+"?text="+encodeURIComponent(msg),"_blank")}
+function sendReceiptWhatsApp(order,total,itemsText,method){let c=getSelectedClient();let phone="";let name="Customer";if(c){phone=cleanPhone(c.phone);name=c.name}else{phone=prompt("No client selected. Type WhatsApp number to send receipt to (e.g. 0821234567)","");if(!phone)return;phone=cleanPhone(phone)}
+let msg="Hello "+name+",\n\n*THE LAUNDRY ROOM*\nClean - Fresh - Care\n\nOrder: "+order+"\nDate: "+new Date().toLocaleString("en-ZA")+"\n\n"+itemsText+"\nTOTAL: R"+total.toFixed(2)+"\nPaid: "+method+"\n\nThank you! Please come again.";window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank")}
 let heldSales=JSON.parse(localStorage.getItem("lr_held")||"[]");
 function saveHeld(){localStorage.setItem("lr_held",JSON.stringify(heldSales))}
 let drawer=JSON.parse(localStorage.getItem("lr_drawer")||'{"in":0,"out":0}');
@@ -127,6 +197,7 @@ window.addEventListener("afterprint",()=>{document.body.classList.remove("print-
 let view="home";
 let sale=[],paying=false,orderNo="LR-"+Math.floor(10000+Math.random()*89999);
 let payMethod="Cash",payGivenStr="";
+let lastReceipt={order:"",total:0,itemsText:"",method:"Cash"};
 function totals(){let sub=0;sale.forEach(s=>sub+=s.price*s.qty);return{sub:sub,disc:0,total:sub}}
 function salesTotals(){let cash=0,card=0;daySales.forEach(s=>{if(s.method=="Cash")cash+=s.total;else card+=s.total});return{cash:cash,card:card,total:cash+card,count:daySales.length,expected:cash+drawer.in-drawer.out}}
 function render(){
@@ -139,7 +210,9 @@ else{let title=view=="fold"?"WASH & FOLD":"WASH & IRON";let arr=view=="fold"?P.f
 document.getElementById("left").innerHTML=left;
 let t=totals();
 let h=sale.map((s,i)=>`<div class='saleRow'><span><b>${s.name}</b><br><small>${s.qty} x R${s.price}</small></span><span>R${(s.price*s.qty).toFixed(2)}<br><button onclick='changeQty(${i},-1)'>-</button> <button onclick='changeQty(${i},1)'>+</button> <button onclick='removeSale(${i})' style='background:red;color:#fff'>✕</button></span></div>`).join("");
-document.getElementById("right").innerHTML="<div class='card'><div style='text-align:center'><img src='logo.png' class='logoReceipt'><h2 style='text-align:center;font-size:26px;letter-spacing:3px'>THE LAUNDRY ROOM</h2><p style='font-weight:900;letter-spacing:4px;margin:0'>CLEAN • FRESH • CARE</p></div><h2 style='text-align:center'>CURRENT ORDER</h2><p style='text-align:center;font-weight:800'>Order #"+orderNo+" - "+new Date().toLocaleString("en-ZA")+"</p>"+(sale.length?h:"<p>Select a service</p>")+"<div class='totalRow'><span>Subtotal</span><span>R"+t.sub.toFixed(2)+"</span></div><div class='totalRow' style='font-size:28px;color:#0F6B5C'><span>TOTAL</span><span>R"+t.total.toFixed(2)+"</span></div><button class='charge' onclick='openPay()'>CHECKOUT & PAY</button><button class='holdBtn' onclick='holdSale()'>HOLD / PRINT RECEIPT</button><p style='text-align:center;font-weight:800'>Thank you - clean, fresh, care! ♻️ Eco-friendly</p><button onclick='sale=[];render()'>Clear</button></div>"}
+let sc=getSelectedClient();
+let clientBar=sc?`<div style='background:#dcf8c6;border:3px solid #25D366;border-radius:10px;padding:10px;margin-bottom:8px;text-align:center'><b>👤 CLIENT: ${sc.name}</b><br>${sc.phone} | Visits: ${sc.visits||0} | Spent: R${(sc.total||0).toFixed(2)}<br><button onclick='openClients()' style='background:#25D366;color:#fff'>CHANGE CLIENT</button> <button onclick='clearClient()' style='background:#ccc'>✕ NO CLIENT</button></div>`:`<button onclick='openClients()' style='background:#25D366;color:#fff'>👤 SELECT CLIENT FOR THIS ORDER</button>`;
+document.getElementById("right").innerHTML="<div class='card'><div style='text-align:center'><img src='logo.png' class='logoReceipt'><h2 style='text-align:center;font-size:26px;letter-spacing:3px'>THE LAUNDRY ROOM</h2><p style='font-weight:900;letter-spacing:4px;margin:0'>CLEAN • FRESH • CARE</p></div><h2 style='text-align:center'>CURRENT ORDER</h2><p style='text-align:center;font-weight:800'>Order #"+orderNo+" - "+new Date().toLocaleString("en-ZA")+"</p>"+clientBar+(sale.length?h:"<p>Select a service</p>")+"<div class='totalRow'><span>Subtotal</span><span>R"+t.sub.toFixed(2)+"</span></div><div class='totalRow' style='font-size:28px;color:#0F6B5C'><span>TOTAL</span><span>R"+t.total.toFixed(2)+"</span></div><button class='charge' onclick='openPay()'>CHECKOUT & PAY</button><button class='holdBtn' onclick='holdSale()'>HOLD / PRINT RECEIPT</button><p style='text-align:center;font-weight:800'>Thank you - clean, fresh, care! ♻️ Eco-friendly</p><button onclick='sale=[];render()'>Clear</button></div>"}
 function addBracket(i){let title=view=="fold"?"Wash & Fold":"Wash & Iron";let price=view=="fold"?P.fold[i]:P.iron[i];let name=title+" "+labels[i];let f=sale.find(x=>x.name==name);if(f)f.qty+=1;else sale.push({name:name,price:price,qty:1,unit:"bag"});render()}
 function addSpecial(i){if(i==4){view="dress";render();return}let price=S[i];let name=specialNames[i];let f=sale.find(x=>x.name==name&&x.price==price);if(f)f.qty+=1;else sale.push({name:name,price:price,qty:1,unit:"item"});render()}
 function addCopy(i){let price=CP[i];let name=copyNames[i];let f=sale.find(x=>x.name==name&&x.price==price);if(f)f.qty+=1;else sale.push({name:name,price:price,qty:1,unit:"page"});render()}
@@ -158,9 +231,13 @@ if(payMethod=="Cash"){let given=parseFloat(payGivenStr)||0;if(!given)return aler
 paying=true;document.getElementById("payBox").style.display="none";
 if(payMethod=="Cash"){autoOpenDrawer()}
 let saleCopy=JSON.parse(JSON.stringify(sale));
-daySales.push({order:orderNo,total:t.total,method:payMethod,time:new Date().toLocaleString("en-ZA"),tendered:tendered,change:change,items:saleCopy});saveDay();
+let sc=getSelectedClient();
+if(sc){sc.visits=(sc.visits||0)+1;sc.total=(sc.total||0)+t.total;sc.last=new Date().toLocaleString("en-ZA");saveClients()}
+daySales.push({order:orderNo,total:t.total,method:payMethod,time:new Date().toLocaleString("en-ZA"),tendered:tendered,change:change,items:saleCopy,clientName:sc?sc.name:"Walk-in",clientPhone:sc?sc.phone:""});saveDay();
 let rows=saleCopy.map(s=>`<div style="text-align:left;font-size:17px;font-weight:900;border-bottom:2px dashed #999;padding:8px 0"><div>${s.name.toUpperCase()}</div><div style="display:flex;justify-content:space-between;font-weight:700"><span>${s.qty} x R${s.price.toFixed(2)}</span><span>R${(s.price*s.qty).toFixed(2)}</span></div></div>`).join("");
-document.getElementById("paper").innerHTML='<img src="logo.png" class="logoReceipt"><h2>THE LAUNDRY ROOM</h2>Clean • Fresh • Care<br>Order #'+orderNo+'<br>'+new Date().toLocaleString("en-ZA")+'<hr><div style="font-size:18px;font-weight:900;text-align:left">ITEMS SOLD:</div>'+rows+"<hr><div class='row'><b>TOTAL:</b><b>R"+t.total.toFixed(2)+"</b></div><div class='row'><span>Paid:</span><span>"+payMethod+"</span></div>"+(payMethod=="Cash"?"<div class='row'><span>Cash Given:</span><span>R"+tendered.toFixed(2)+"</span></div><div class='row' style='font-size:22px;color:#0F6B5C'><b>CHANGE:</b><b>R"+change.toFixed(2)+"</b></div>":"")+"<hr><b>THANK YOU!</b><br><div class='designer'>Designed by Musina POS Systems</div><br><button onclick='document.body.classList.add(\"print-receipt\");window.print()' style='background:#111;color:#fff'>PRINT AGAIN</button><button onclick='closeReceipt()' style='background:#ccc'>New Sale</button>";
+let itemsText=saleCopy.map(s=>s.name+" x"+s.qty+" = R"+(s.price*s.qty).toFixed(2)).join("\n");
+lastReceipt={order:orderNo,total:t.total,itemsText:itemsText,method:payMethod};
+document.getElementById("paper").innerHTML='<img src="logo.png" class="logoReceipt"><h2>THE LAUNDRY ROOM</h2>Clean • Fresh • Care<br>Order #'+orderNo+'<br>'+(sc?("Client: <b>"+sc.name+"</b><br>"+sc.phone+"<br>"):"") + new Date().toLocaleString("en-ZA")+'<hr><div style="font-size:18px;font-weight:900;text-align:left">ITEMS SOLD:</div>'+rows+"<hr><div class='row'><b>TOTAL:</b><b>R"+t.total.toFixed(2)+"</b></div><div class='row'><span>Paid:</span><span>"+payMethod+"</span></div>"+(payMethod=="Cash"?"<div class='row'><span>Cash Given:</span><span>R"+tendered.toFixed(2)+"</span></div><div class='row' style='font-size:22px;color:#0F6B5C'><b>CHANGE:</b><b>R"+change.toFixed(2)+"</b></div>":"")+"<hr><b>THANK YOU!</b><br><div class='designer'>Designed by Musina POS Systems</div><br><button onclick='sendReceiptWhatsApp(lastReceipt.order,lastReceipt.total,lastReceipt.itemsText,lastReceipt.method)' class='waBtn' style='background:#25D366;color:#fff'>📲 SEND RECEIPT ON WHATSAPP</button><button onclick='document.body.classList.add(\"print-receipt\");window.print()' style='background:#111;color:#fff'>PRINT AGAIN</button><button onclick='closeReceipt()' style='background:#ccc'>New Sale</button>";
 document.getElementById("receipt").style.display="flex";
 setTimeout(()=>{try{document.body.classList.add("print-receipt");window.print()}catch(e){}},700)}
 function closeReceipt(){document.getElementById("receipt").style.display="none";sale=[];paying=false;orderNo="LR-"+Math.floor(10000+Math.random()*89999);render()}
@@ -171,7 +248,9 @@ let fInputs=labels.map((lab,i)=>`<label>${lab} Wash &amp; Fold R<input id='f${i}
 let iInputs=labels.map((lab,i)=>`<label>${lab} Wash &amp; Iron R<input id='r${i}' type='number' value='${P.iron[i]}'></label>`).join("");
 let sInputs=specialNames.map((nm,i)=>`<label>${nm} R<input id='s${i}' type='number' value='${S[i]}'></label>`).join("");
 let cInputs=copyNames.map((nm,i)=>`<label>${nm} R / page<input id='c${i}' type='number' step='0.5' value='${CP[i]}'></label>`).join("");
+let topClients=[...clients].sort((a,b)=>(b.total||0)-(a.total||0)).slice(0,5).map((c,i)=>`<div class='row'><span>${i+1}. ${c.name} - ${c.visits||0} visits</span><span>R${(c.total||0).toFixed(2)}</span></div>`).join("")||"<p>No clients yet.</p>";
 document.getElementById("mgmtPaper").innerHTML="<h2>MANAGEMENT</h2><p style='font-weight:800'>Staff cannot change prices or passwords. Only manager here.</p>"+fInputs+"<hr>"+iInputs+"<hr><h2>SPECIAL SERVICES</h2>"+sInputs+"<hr><h2>🖨️ COPIES / SCANNING / PRINTING - EDIT PRICES HERE</h2>"+cInputs+"<button class='charge' onclick='saveMgmt()'>SAVE ALL PRICES</button>"
++"<div class='cashupBox'><h2>🏆 TOP CLIENTS - BEST CLIENTS</h2><p style='font-weight:800'>Who spends most? Who comes most?</p>"+topClients+"<button onclick='document.getElementById(\"mgmt\").style.display=\"none\";openClients()' style='background:#25D366;color:#fff'>👤 VIEW ALL CLIENTS</button></div>"
 +"<div class='cashupBox'><h2>CASH UP REPORT - TOTAL SALES - RAND (R)</h2><p style='font-weight:800'>"+new Date().toLocaleString("en-ZA")+"</p><div class='row'><b>Orders today:</b><b>"+st.count+"</b></div><div class='row'><b>Cash Sales:</b><b>R"+st.cash.toFixed(2)+"</b></div><div class='row'><b>Card Sales:</b><b>R"+st.card.toFixed(2)+"</b></div><div class='row'><b>TOTAL SALES:</b><b>R"+st.total.toFixed(2)+"</b></div><div class='row'><b>Cash IN / Float:</b><b>R"+drawer.in.toFixed(2)+"</b></div><div class='row'><b>Cash OUT:</b><b>R"+drawer.out.toFixed(2)+"</b></div><hr><div class='row' style='font-size:20px;color:#0F6B5C'><b>EXPECTED IN DRAWER:</b><b>R"+st.expected.toFixed(2)+"</b></div><label>Cash COUNTED in drawer R<input id='countedCash' type='number' placeholder='Type cash you counted'></label><button onclick='doCashUp()' style='background:#0F6B5C;color:#fff'>CHECK CASH UP - SHORT / OVER ?</button><div id='cashupResult' style='font-weight:900;margin-top:8px'></div><button onclick='printCashUp()' style='background:#111;color:#fff'>PRINT CASH UP REPORT</button></div>"
 +"<div class='passBox'><h2>🔑 CHANGE PASSWORDS - MANAGER ONLY</h2><p style='font-weight:800'>Leave blank if you do NOT want to change that one.</p><label>New CASHIER / STAFF PIN (4 numbers, now "+staffPin+")<input id='newStaffPin' type='text' maxlength='4' placeholder='e.g. 2580'></label><label>New MANAGEMENT PASSWORD (now hidden)<input id='newMgmtPass' type='text' placeholder='e.g. 9999'></label><button onclick='savePasswords()' style='background:#111;color:#fff'>SAVE NEW PASSWORDS</button><p style='font-weight:800'>After you save, old PINs stop working at once. Tell staff the new staff PIN only. NEVER tell staff the management password.</p></div>"
 +"<button onclick='document.getElementById(\"mgmt\").style.display=\"none\"'>Close Management</button>";
@@ -192,7 +271,7 @@ function openDrawerNoPass(){let st=salesTotals();document.getElementById("drawer
 function resetDrawer(){if(!confirm("Reset drawer to R0? Cash IN and OUT will be 0."))return;drawer={in:0,out:0};saveDrawer();document.getElementById("drawerBox").style.display="none";openDrawerNoPass()}
 function openDayEnd(){let m=prompt("DAY END PASSWORD:","");if(m===null)return;if(m!=mgmtPass)return alert("Wrong password - only management");
 let st=salesTotals();
-let rows=daySales.map(s=>`<div class='row'><span>${s.order} - ${s.method} - ${(s.items||[]).map(x=>x.name).join(", ")}</span><span>R${s.total.toFixed(2)}</span></div>`).join("")||"<p>No sales yet today.</p>";
+let rows=daySales.map(s=>`<div class='row'><span>${s.order} - ${s.method} - ${(s.items||[]).map(x=>x.name).join(", ")} - ${s.clientName||""}</span><span>R${s.total.toFixed(2)}</span></div>`).join("")||"<p>No sales yet today.</p>";
 document.getElementById("dayPaper").innerHTML="<div style='text-align:center'><img src='logo.png' class='logoReceipt'><h2>THE LAUNDRY ROOM</h2>Clean • Fresh • Care</div><h2 style='text-align:center'>🧾 DAY END</h2><p style='font-weight:800;text-align:center'>"+new Date().toLocaleDateString("en-ZA")+" - THE LAUNDRY ROOM</p><hr>"+rows+"<hr><div class='row'><b>Orders:</b><b>"+st.count+"</b></div><div class='row'><b>Cash Total:</b><b>R"+st.cash.toFixed(2)+"</b></div><div class='row'><b>Card Total:</b><b>R"+st.card.toFixed(2)+"</b></div><div class='row' style='font-size:20px'><b>GRAND TOTAL:</b><b>R"+st.total.toFixed(2)+"</b></div><div class='row'><b>Expected in Drawer:</b><b>R"+st.expected.toFixed(2)+"</b></div><hr><div class='designer'>Designed by Musina POS Systems</div><p style='font-weight:800'>PRINT DAY END will print + clear to R0 for next day.</p><button onclick='showDayEndHistory()' style='background:#0F6B5C;color:#fff'>📚 VIEW PREVIOUS DAY ENDS - LAST 60 DAYS</button><button onclick='showMonthlyTotal()' style='background:#FFD700;color:#000'>📅 MONTHLY TOTAL</button><button onclick='printDayEnd()' style='background:#111;color:#fff'>PRINT DAY END + CLEAR FOR NEXT DAY</button><button onclick='closeDay()' style='background:red;color:#fff'>CLOSE DAY - RESET TO R0 WITHOUT PRINT</button><button onclick='document.getElementById(\"dayend\").style.display=\"none\"'>Close - Keep Totals</button>";
 document.getElementById("dayend").style.display="flex"}
 function closeDay(){if(!confirm("Close day? This will reset all totals to R0. Are you sure?"))return;archiveDayEnd();daySales=[];saveDay();drawer={in:0,out:0};saveDrawer();document.getElementById("dayend").style.display="none";alert("Day closed. Totals reset to R0 for tomorrow.")}
